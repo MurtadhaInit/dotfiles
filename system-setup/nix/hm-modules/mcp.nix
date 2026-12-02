@@ -27,6 +27,10 @@ in
         # that is buried in archived threads. Uses Discord OAuth + requires Rex Beta Discord server membership.
         # Named superlogical rather than rex, so it doesn’t conflict with Rex skills, instructions, and the CLI.
         superlogical.url = "https://www.superlogical.com/rex/community-mcp";
+        atuin = {
+          command = "atuin";
+          args = [ "mcp" ];
+        };
       };
     };
   };
