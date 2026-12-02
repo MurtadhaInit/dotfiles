@@ -6,8 +6,8 @@ dialect = "uk"
 ## NOTE: Ctrl + r again to cycle between other modes
 filter_mode = "workspace"
 
-## filter for commands executed in any directory within a git repository tree
-workspaces = true
+## filter for commands executed in any directory within a repository tree, Git or Jujutsu
+# workspaces = true
 
 ## which filter mode to use when atuin is invoked from a shell up-key binding
 ## the accepted values are identical to those of "filter_mode"
@@ -28,10 +28,6 @@ show_preview = false
 ## Show numeric shortcuts (1..9) beside list items in the TUI
 ## set to false to hide the moving numbers if you find them distracting
 # show_numeric_shortcuts = true
-
-# TODO: this setting is not working
-## default history list format - can also be specified with the --format arg
-history_format = "{time}\t{command}\t{duration}"
 
 ## Configure whether or not to show the help row, which includes the current Atuin
 ## version (and whether an update is available), a keymap hint, and the total
@@ -62,7 +58,7 @@ enter_accept = true
 ## keybinding is defined.  If this is set to "emacs", "vim-insert", or
 ## "vim-normal", the startup keymap mode in the Atuin search is forced to be
 ## the specified one.
-keymap_mode = "emacs"
+keymap_mode = "vim-insert"
 
 ## Cursor style in each keymap mode.  If specified, the cursor style is changed
 ## in entering the cursor shape.  Available values are "default" and
@@ -72,9 +68,26 @@ keymap_mode = "emacs"
 [theme]
 name = "catppuccin-mocha-mauve"
 
+[ui]
+## columns of the interactive search, left to right (default: ["duration", "time", "command"])
+## types: duration, time, datetime, directory, host, user, exit, command
+## each can also be a table, e.g. { type = "directory", width = 30, expand = true }
+## command must stay last: it isn't padded to its width, so columns after it don't align
+columns = ["time", "command"]
+
 [search]
 ## The list of enabled filter modes, in order of priority.
 ## The "workspace" mode is skipped when not in a workspace or workspaces = false.
 ## Default filter mode can be overridden with the filter_mode setting.
 # filters = [ "global", "host", "session", "session-preload", "workspace", "directory" ]
 filters = ["workspace", "global", "directory"]
+
+## the daemon is what captures threads; atuin starts and manages it on demand
+[daemon]
+enabled = true
+autostart = true
+
+## AI agent sessions, searchable and resumable (also via `atuin mcp`).
+## pty_proxy (terminal output capture) stays off so printed secrets aren't stored.
+[threads]
+enabled = true
