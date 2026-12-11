@@ -8,7 +8,7 @@
 let
   cfg = config.dotfiles.vscode;
   userDir =
-    if pkgs.stdenv.isDarwin then "Library/Application Support/Code/User" else ".config/Code/User";
+    if pkgs.stdenv.hostPlatform.isDarwin then "Library/Application Support/Code/User" else ".config/Code/User";
   vscodeDotfiles = "${config.dotfiles.repoPath}/Applications/vscode";
 in
 {

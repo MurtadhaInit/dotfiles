@@ -110,7 +110,7 @@ in
     # (Requires=syncthing.service) cascade-aborts and is never retried — so the GUI
     # password, folders and devices never get pushed and Syncthing looks like a
     # fresh, unconfigured install. Ordering after agenix guarantees the secrets exist.
-    systemd.user.services.syncthing = lib.mkIf pkgs.stdenv.isLinux {
+    systemd.user.services.syncthing = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
       Unit = {
         After = [ "agenix.service" ];
         Wants = [ "agenix.service" ];
@@ -139,7 +139,7 @@ in
         if [[ ! -v DRY_RUN ]]; then
           ${pkgs.coreutils}/bin/install -m 0644 -D "${stignore}" "$_dest"
           ${
-            if pkgs.stdenv.isDarwin then
+            if pkgs.stdenv.hostPlatform.isDarwin then
               "/bin/launchctl kickstart -k gui/$(/usr/bin/id -u)/org.nix-community.home.syncthing 2>/dev/null || true"
             else
               ''env XDG_RUNTIME_DIR="''${XDG_RUNTIME_DIR:-/run/user/$(${pkgs.coreutils}/bin/id -u)}" systemctl --user restart syncthing 2>/dev/null || true''

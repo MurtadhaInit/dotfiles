@@ -48,7 +48,7 @@ in
     ];
 
     # on macOS
-    home.file = lib.mkIf pkgs.stdenv.isDarwin {
+    home.file = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
       "Library/Application Support/nushell/themes".source = themes-dir;
       "Library/Application Support/nushell/scripts" = {
         recursive = true;
@@ -65,7 +65,7 @@ in
         show an error message when running scripts for example: that XDG_CONFIG_HOME
         is set and yet there is no config file there.
       */
-      (lib.mkIf pkgs.stdenv.isDarwin {
+      (lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
         "nushell/config.nu".source = ../../../Applications/nushell/config.nu;
         "nushell/themes".source = themes-dir;
         "nushell/scripts" = {
@@ -75,7 +75,7 @@ in
       })
 
       # Linux
-      (lib.mkIf pkgs.stdenv.isLinux {
+      (lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
         "nushell/themes".source = themes-dir;
         "nushell/scripts" = {
           recursive = true;

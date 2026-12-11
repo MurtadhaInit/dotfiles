@@ -16,7 +16,7 @@ in
 
   config = lib.mkIf cfg.enable {
     home.packages = [
-      inputs.devbox.packages.${pkgs.system}.default
+      inputs.devbox.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];
 
     # Devbox can be used per-project: a project's devbox.json is activated via direnv
