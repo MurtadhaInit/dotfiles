@@ -70,5 +70,5 @@
       "**Source control**: in addition to the working repo, all repos under github.com/MurtadhaInit are the user's own; most are public, so secrets never belong in them.",
       "**Trusted internal domains**: murtadha.dev and its subdomains, including the homelab's home.murtadha.dev and k8s.murtadha.dev."
     ]
-  },
+  }
 }
