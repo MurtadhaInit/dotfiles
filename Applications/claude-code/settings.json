@@ -14,6 +14,15 @@
         "hooks": [
           {
             "type": "command",
+            "command": "/bin/sh -c 'rex __internal session-start --agent claude --feature-session-naming=false 2>/dev/null || true'",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
             "command": "bash -c 'p=$PPID; while (( p > 1 )) && t=$(ps -o tty= -p $p | tr -d \" \") && [[ $t == \\?* ]]; do p=$(ps -o ppid= -p $p); done; [[ $t && $t != \\?* ]] && printf \"\\e[1 q\" > /dev/$t'",
             "timeout": 5
           }
