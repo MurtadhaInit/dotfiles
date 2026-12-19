@@ -12,8 +12,8 @@ let
   catppuccin-ghostty = pkgs.fetchFromGitHub {
     owner = "catppuccin";
     repo = "ghostty";
-    rev = "5a58926563ddacbde4a12b4a347464c2c6945393";
-    hash = "sha256-Y6RFften1/6+1xdhIzEh/E7FBJTwY5a8NH4301HbgOM=";
+    rev = "92b40c1137b647bdc21f999c098d19d3f59a0227";
+    hash = "sha256-Heq2TMby/wFGt3pany9cQlnbvQD2+5qtnFxbZKpwkcI=";
   };
 
   # the actual Ghostty theme files
