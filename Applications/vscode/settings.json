@@ -231,4 +231,13 @@
     "**/.forgejo/workflows/*.yml",
     "**/.forgejo/workflows/*.yaml"
   ],
+  "files.associations": {
+    "*.hujson": "jsonc"
+  },
+  "json.schemas": [
+    {
+      "fileMatch": ["*.hujson"],
+      "schema": { "allowTrailingCommas": true }
+    }
+  ]
 }
